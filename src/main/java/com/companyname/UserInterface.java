@@ -31,3 +31,38 @@ public class UserInterface {
     private void addTask() {
         System.out.print("Enter title: ");
         String title = scanner.nextLine();
+        System.out.print("Enter description: ");
+        String description = scanner.nextLine();
+        manager.addTask(new Task(title, description));
+        System.out.println("Task added!");
+    }
+    private void listTasks() {
+        var tasks = manager.getAllTasks();
+        if (tasks.isEmpty()) {
+            System.out.println("No tasks found.");
+        } else {
+            for (int i = 0; i < tasks.size(); i++) {
+                System.out.println(i + ". " + tasks.get(i));
+            }
+        }
+    }
+    private void completeTask() {
+        listTasks();
+        System.out.print("Enter task number to mark as done: ");
+        int index = Integer.parseInt(scanner.nextLine());
+        if (manager.markTaskDone(index))
+            System.out.println("Marked as done.");
+        else
+            System.out.println("Invalid index.");
+    }
+    private void deleteTask() {
+        listTasks();
+        System.out.print("Enter task number to delete: ");
+        int index = Integer.parseInt(scanner.nextLine());
+        if (manager.deleteTask(index))
+            System.out.println("Deleted.");
+        else
+            System.out.println("Invalid index.");
+    }
+}
+
